@@ -66,3 +66,9 @@ def test_basic_gate(client, monkeypatch):
     assert client.get("/r/spicebush").status_code == 401
     assert client.get("/r/spicebush", auth=("neil", "pw")).status_code == 200
     assert client.get("/healthz").status_code == 200
+
+
+def test_gate_fails_closed_without_password(client, monkeypatch):
+    monkeypatch.setenv("SITE_USER", "neil")
+    monkeypatch.delenv("SITE_PASSWORD", raising=False)
+    assert client.get("/r/spicebush", auth=("neil", "")).status_code == 401

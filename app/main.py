@@ -29,10 +29,11 @@ OPEN_PATHS = {"/robots.txt", "/healthz"}
 
 @app.middleware("http")
 async def gate_and_noindex(request: Request, call_next):
-    # Stopgap until M2: if SITE_USER and SITE_PASSWORD are set, require HTTP basic auth.
+    # Stopgap until M2: if SITE_USER is set, require HTTP basic auth. Fails closed: with
+    # SITE_USER set and SITE_PASSWORD missing, nobody gets in.
     user, pw = os.environ.get("SITE_USER"), os.environ.get("SITE_PASSWORD")
-    if user and pw and request.url.path not in OPEN_PATHS:
-        if not _basic_ok(request.headers.get("authorization", ""), user, pw):
+    if user and request.url.path not in OPEN_PATHS:
+        if not pw or not _basic_ok(request.headers.get("authorization", ""), user, pw):
             return Response("Sign in required", status_code=401,
                             headers={"WWW-Authenticate": 'Basic realm="weekboard"', "X-Robots-Tag": "noindex, nofollow"})
     response = await call_next(request)

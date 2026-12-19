@@ -51,4 +51,4 @@ The loader checks itself against the artifact's figures (`artifact_check` in `se
 `railway.json` runs `scripts/release.sh` before each deploy. It migrates, then seeds only if the database is empty. Variables:
 
 - `DATABASE_URL`: from the Railway Postgres service
-- `SITE_USER`, `SITE_PASSWORD`: a temporary shared login until magic links land in M2. If either is unset, the site is open.
+- `SITE_USER`, `SITE_PASSWORD`: a temporary shared login until magic links land in M2. With `SITE_USER` set and no password, the site refuses everyone. With neither set, it's open.
