@@ -48,7 +48,13 @@ The loader checks itself against the artifact's figures (`artifact_check` in `se
 
 ## Deploy (Railway)
 
-`railway.json` runs `scripts/release.sh` before each deploy. It migrates, then seeds only if the database is empty. Variables:
+Railway service settings (set on the service, not in a config file):
+
+- Pre-deploy command: `sh scripts/release.sh`. It migrates, then seeds only if the database is empty.
+- Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'`
+- Healthcheck path: `/healthz`
+
+Variables:
 
 - `DATABASE_URL`: from the Railway Postgres service
 - `SITE_USER`, `SITE_PASSWORD`: a temporary shared login until magic links land in M2. With `SITE_USER` set and no password, the site refuses everyone. With neither set, it's open.
