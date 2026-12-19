@@ -1,0 +1,61 @@
+{
+  "org": {"name": "The Club Group"},
+  "resort": {
+    "name": "Spicebush at Sea Pines",
+    "short_name": "Spicebush",
+    "slug": "spicebush",
+    "timezone": "America/New_York",
+    "checkin_weekday": 4
+  },
+  "years": [
+    {"year": 2026, "week1_start": null, "hoa_weeks_carried": null, "dues_forgiven": null, "rental_budget": null},
+    {"year": 2027, "week1_start": "2027-01-08", "hoa_weeks_carried": 347, "dues_forgiven": 385170, "rental_budget": 85000}
+  ],
+  "week_labels": {
+    "2027": {"12": "Easter", "14": "Heritage", "15": "Heritage", "26": "July 4th", "46": "Thanksgiving", "51": "Christmas"}
+  },
+  "units": {
+    "567": {"airbnb_id": "1147214717501156480", "heritage_id": "392462"},
+    "568": {"airbnb_id": "1405117265093121921", "heritage_id": "392515"},
+    "569": {"airbnb_id": "1405121926794474929", "heritage_id": "392514"},
+    "570": {"airbnb_id": "1405125700858577085", "heritage_id": "392524"},
+    "571": {"airbnb_id": "1232643071129423939", "heritage_id": "392485"},
+    "572": {"airbnb_id": "1397057028606507166", "heritage_id": "392487"},
+    "573": {"airbnb_id": "1397099296704531805", "heritage_id": "392489"},
+    "574": {"airbnb_id": "1397103784222429862", "heritage_id": "392488"},
+    "575": {"airbnb_id": "1405133874233434307", "heritage_id": "392523"},
+    "576": {"airbnb_id": "1405142516402003077", "heritage_id": "392521"},
+    "577": {"airbnb_id": "1405145307549572698", "heritage_id": "392522"},
+    "578": {"airbnb_id": "1405152904909128171", "heritage_id": "392520"},
+    "579": {"airbnb_id": "1405161173282680723", "heritage_id": "392528"},
+    "580": {"airbnb_id": "1405164514595816041", "heritage_id": "392525"},
+    "581": {"airbnb_id": "1405171840812824076", "heritage_id": "392526"},
+    "582": {"airbnb_id": "1405178702687572953", "heritage_id": "392527"},
+    "583": {"airbnb_id": "1405055480149265970", "heritage_id": "392513"},
+    "584": {"airbnb_id": "1147015001857224466", "heritage_id": "392464"},
+    "585": {"airbnb_id": "1145747418894337522", "heritage_id": "392463"},
+    "586": {"airbnb_id": "1379688122327571157", "heritage_id": "392492"},
+    "587": {"airbnb_id": "1405093279282461616", "heritage_id": "392517"},
+    "588": {"airbnb_id": "1405104163262130059", "heritage_id": "392516"},
+    "589": {"airbnb_id": "1405110191552455360", "heritage_id": "392519"},
+    "590": {"airbnb_id": "1405080949179339227", "heritage_id": "392518"}
+  },
+  "board_meetings": ["2026-04-27", "2026-10-11", "2027-04-05"],
+  "observed": {"source": "heritage_site", "as_of": "2026-12-08", "label": "Heritage site"},
+  "flag_window": {"year": 2027, "first_week": 9, "last_week": 18, "label": "spring"},
+  "tier_minimums": {
+    "event": "Sell the event stay: Wed–Sun across the Friday turn for Heritage, full week for July 4th",
+    "peak": "4 nights, any arrival day",
+    "shoulder": "3 nights, any arrival day",
+    "value": "2 nights, any arrival day"
+  },
+  "artifact_check": {
+    "year": 2027,
+    "cells": 1344,
+    "flagged_rented": 15,
+    "flagged": 27,
+    "hoa_rented": 18,
+    "unit_weeks_for_rent": 377,
+    "unconfirmed_holds": 53
+  }
+}

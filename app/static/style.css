@@ -1,0 +1,74 @@
+/* Ported verbatim from the artifact (seed/index.html). Edit the artifact's look here. */
+/* VOICE: board working paper, exact and calm. IDEA: the resort's own week chart, filled in.
+   PICTURE: 24 x 56 grid, villas down, weeks across, a rate strip and tier band on top.
+   COLOUR: gold for rented (the celebration), teal for for rent, brick for unconfirmed holds, slate for exchange, blue scale for tiers, paper ground.
+   TYPE: Libre Franklin heads, Source Serif text, Plex Mono numbers. LAYOUT: wide figure, reading column below. */
+:root{color-scheme:light dark;--paper:light-dark(#FBFAF7,#0F1513);--surface:light-dark(#FFF,#161E1B);--ink:light-dark(#15201D,#E7EBE7);--muted:light-dark(#5E6B66,#93A09A);--rule:light-dark(#E3E5E0,#273330);--accent:light-dark(#0E6A61,#4FC3B4);--soft:light-dark(#CFE6E0,#1E3B36);--gap:light-dark(#B8432F,#E8897A);--own:light-dark(#EEF0EC,#1B2321);--t1:light-dark(#DCE5EF,#25303D);--t2:light-dark(#A8BCD5,#3E5574);--t3:light-dark(#6E8CB5,#6383AE);--t4:light-dark(#2E4C78,#A9C1E2);--gold:light-dark(#E8A317,#F2B53A);--goldink:#3A2600;--exch:light-dark(#8D99A6,#5E6C7A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.wrap{max-width:48rem;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Libre Franklin",Arial,sans-serif;text-wrap:balance}
+h2{font-weight:800;font-size:1.375rem;letter-spacing:-.01em;margin:0 0 .5rem}
+p{margin:0 0 1rem}section{margin-block:2.75rem}.note{font-size:.9375rem;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font:.8125rem/1.45 "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.55rem .8rem;border-top:1px solid var(--rule);vertical-align:top}
+thead th{border-top:0;font:700 .75rem "Libre Franklin",sans-serif;color:var(--muted);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mast{border-bottom:2px solid var(--ink);padding:2.5rem 0 1.1rem;margin-bottom:1.25rem}
+.k{font:700 .8125rem "Libre Franklin",sans-serif;color:var(--accent);margin:0 0 .6rem}
+h1{font-weight:800;font-size:clamp(2rem,6vw,2.8rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .75rem}
+.stand{font-size:1.1875rem;color:var(--muted);max-width:36em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1.25rem 0 0}
+.figs div{background:var(--surface);padding:.9rem 1rem}
+.figs b{display:block;font:800 clamp(1.4rem,4.5vw,2rem)/1 "Libre Franklin",sans-serif}
+.figs span{font-size:.8125rem;color:var(--muted);display:block;margin-top:.35rem;line-height:1.35}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figwrap{max-width:1240px;margin:1.75rem auto 0;padding:0 max(2vw,12px)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font:.8125rem "Libre Franklin",sans-serif;color:var(--muted);margin:0 0 .75rem}
+.legend i{display:inline-block;width:.85rem;height:.85rem;margin-right:.35rem;vertical-align:-2px;border-radius:2px}
+.gridbox{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);padding:12px 12px 10px}
+.g{display:grid;grid-template-columns:3.8rem repeat(56,16px) 4.6rem;gap:2px;align-items:center;width:max-content}
+.g .lab{font:600 .8125rem "IBM Plex Mono",monospace;color:var(--muted);position:sticky;left:0;background:var(--surface);z-index:1;padding-right:6px}
+.g .tot{font:.75rem "IBM Plex Mono",monospace;color:var(--muted);padding-left:6px;white-space:nowrap}
+.c{width:16px;height:16px;border-radius:2px;background:var(--own);position:relative;display:block}
+a.c:hover,a.c:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+a.ul{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.c.hoa_open{background:var(--accent)}
+.c.hoa_part{background:repeating-linear-gradient(135deg,var(--accent) 0 3px,var(--soft) 3px 6px)}
+.c.hoa_closed{background:var(--gap)}
+.c.own_open{background:var(--accent);box-shadow:inset 0 0 0 2px var(--paper)}
+.c.own_part{background:repeating-linear-gradient(135deg,var(--accent) 0 3px,var(--soft) 3px 6px);box-shadow:inset 0 0 0 2px var(--paper)}
+.c.rented{background:var(--gold)}
+.c.rented::after{content:"\2713";position:absolute;inset:0;color:var(--goldink);font:800 12px/16px "Libre Franklin",sans-serif;text-align:center}
+.c.exch{background:var(--exch)}
+.c.maint{background:repeating-linear-gradient(135deg,var(--exch) 0 3px,var(--own) 3px 6px)}
+.c.owner,.c.sale{background:var(--own);box-shadow:inset 0 0 0 1.5px var(--exch)}
+.c.up{background:var(--accent)}
+.c.up::after{content:"\2191";position:absolute;inset:0;color:#fff;font:800 12px/16px "Libre Franklin",sans-serif;text-align:center}
+.c.nab{background:#6b3fa0 !important;box-shadow:none !important}
+.c.nab::after{content:"\00d7";position:absolute;inset:0;color:#fff;font:700 13px/16px "Libre Franklin",sans-serif;text-align:center}
+.c.ar::after{content:"";position:absolute;right:2px;top:2px;width:4px;height:4px;border-radius:50%;background:var(--paper)}
+.mo{font:700 .75rem "Libre Franklin",sans-serif;color:var(--muted);white-space:nowrap;overflow:visible}
+.wk{font:.6875rem/1 "IBM Plex Mono",monospace;color:var(--muted);text-align:center;writing-mode:vertical-rl;transform:rotate(180deg);height:22px}
+.tb{height:12px;border-radius:2px}.tb.value{background:var(--t1)}.tb.shoulder{background:var(--t2)}.tb.peak{background:var(--t3)}.tb.event{background:var(--t4)}
+.rb{height:44px;display:flex;align-items:flex-end}.rb span{display:block;width:100%;background:var(--muted);opacity:.55;border-radius:2px 2px 0 0}
+.yr{border-left:2px solid var(--ink)}
+.cap{font:.8125rem "Libre Franklin",sans-serif;color:var(--muted);margin:.6rem 0 0}
+.ct{height:20px;border-radius:2px;font:600 .6875rem/20px "IBM Plex Mono",monospace;text-align:center;color:#fff}
+.ct.r{background:var(--accent)}.ct.b{background:var(--gold);color:var(--goldink)}.ct.h{background:var(--gap)}.ct.z{background:transparent;color:var(--muted);font-weight:400}
+.g .sep{grid-column:1/-1;height:6px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.g .lab2{font:700 .75rem "Libre Franklin",sans-serif;color:var(--ink);position:sticky;left:0;background:var(--surface);z-index:1;white-space:nowrap;padding-right:6px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:.8125rem/1.35 "Libre Franklin",sans-serif;padding:.45rem .6rem;border-radius:4px;max-width:260px;display:none;z-index:9}
+
+/* Additions beyond the artifact */
+.c.xfer{background:var(--own);box-shadow:inset 0 0 0 1.5px var(--rule);opacity:.6}
+.foot{font:.8125rem "Libre Franklin",sans-serif;color:var(--muted);border-top:1px solid var(--rule);padding:1rem 0 3rem;margin-top:2rem}
+.topnav{display:flex;gap:1rem;font:600 .8125rem "Libre Franklin",sans-serif;padding:.9rem 0 0}
+.topnav a{color:var(--muted);text-decoration:none}.topnav a[aria-current]{color:var(--ink)}
+#tip .ev{display:block;margin-top:.3rem;padding-top:.3rem;border-top:1px solid color-mix(in srgb,var(--paper) 30%,transparent);opacity:.85}
+
+/* Cover the gridbox padding so cells don't show to the left of the sticky unit column */
+.g .lab,.g .lab2{box-shadow:-12px 0 0 var(--surface)}

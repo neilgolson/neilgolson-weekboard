@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block body %}
+{% set f = figs %}
+<div class="wrap">
+<nav class="topnav"><a href="/r/{{ resort.slug }}" aria-current="page">Grid</a></nav>
+<header class="mast">
+<p class="k">{{ resort.name }} · Unit calendar{% if obs_as_of %} · calendars read {{ mdy(obs_as_of) }}{% endif %}{% if cgl_as_of %} · rental status from CGL, {{ cgl_as_of.strftime('%B') }} {{ cgl_as_of.day }}{% endif %}</p>
+{% if flagged and flagged[1] %}
+<h1>{{ flagged[0] }} of the {{ flagged[1] }} {{ window.label }} weeks we flagged are already rented</h1>
+{% elif f %}
+<h1>{{ f.rented }} HOA weeks rented for {{ f.year }}</h1>
+{% endif %}
+<p class="stand">From outside, a booked week and a blocked week look the same. Gold marks every week confirmed rented. Teal is an HOA week still for rent. Brick is a hold CGL hasn't confirmed yet.</p>
+</header>
+{% if f %}
+<div class="figs" id="figs">
+<div><b>{{ f.hoa_weeks_carried if f.hoa_weeks_carried is not none else f.hoa_on_grid }}</b><span>HOA weeks carried in {{ f.year }}</span></div>
+<div><b>{{ f.rented }}</b><span>HOA weeks rented{% if f.hoa_weeks_carried %}, {{ "%.0f"|format(100 * f.rented / f.hoa_weeks_carried) }}% of carried{% endif %}{% set cgl = f.rented_by_source.get('cgl_email', 0) %}{% if cgl != f.rented %}. {{ cgl }} confirmed by CGL, {{ f.rented - cgl }} seen on Airbnb{% endif %}</span></div>
+<div><b>{{ f.for_rent_hoa }}</b><span>HOA weeks still for rent</span></div>
+<div><b>{{ f.unconfirmed }}</b><span>HOA holds CGL hasn't confirmed</span></div>
+</div>
+{% endif %}
+</div>
+
+<div class="figwrap">
+<div class="legend">
+<span style="color:var(--ink);font-weight:700"><i style="background:var(--gold);color:var(--goldink);font:800 10px/.85rem sans-serif;text-align:center;font-style:normal">✓</i>Rented</span>
+<span><i style="background:var(--accent)"></i>HOA week, for rent</span>
+<span><i style="background:repeating-linear-gradient(135deg,var(--accent) 0 3px,var(--soft) 3px 6px)"></i>HOA week, partly booked</span>
+<span><i style="background:var(--gap)"></i>HOA week held, status not confirmed yet</span>
+<span><i style="background:var(--accent);color:#fff;font:800 10px/.85rem sans-serif;text-align:center;font-style:normal">↑</i>Going back up for rent</span>
+<span><i style="background:var(--exch)"></i>Week exchange</span>
+<span><i style="background:repeating-linear-gradient(135deg,var(--exch) 0 3px,var(--own) 3px 6px)"></i>Deep clean</span>
+<span><i style="background:var(--own);box-shadow:inset 0 0 0 1.5px var(--exch)"></i>Owner week or unit to be sold</span>
+<span><i style="background:var(--accent);box-shadow:inset 0 0 0 2px var(--paper)"></i>Owner week for rent through Heritage</span>
+<span><i style="background:var(--own)"></i>Owner week, not for rent</span>
+<span><i style="background:var(--muted);border-radius:50%;width:.5rem;height:.5rem;vertical-align:1px"></i>Delinquent (AR)</span>
+</div>
+<div class="legend">
+<span>Draft tier:</span>
+<span><i style="background:var(--t1)"></i>Value</span><span><i style="background:var(--t2)"></i>Shoulder</span><span><i style="background:var(--t3)"></i>Peak</span><span><i style="background:var(--t4)"></i>Event</span>
+<span>Gray bars: nightly rate for the week</span>
+</div>
+<div class="gridbox"><div class="g" id="grid" style="grid-template-columns:3.8rem repeat({{ cols|length }},16px) 4.6rem">
+<div class="lab"></div>{% for wc in cols %}<div class="mo{{ ' yr' if wc.yr }}">{{ wc.month if wc.show_month }}</div>{% endfor %}<div></div>
+<div class="lab" style="font-size:.6875rem">rate</div>{% for wc in cols %}{% set w = wc.week %}<div class="rb{{ ' yr' if wc.yr }}" data-t="Wk {{ w.week_number }} · {{ wc.s }}–{{ wc.e }}&lt;br&gt;{% if w.rate %}${{ '%.0f'|format(w.rate) }}/night ({{ w.rate_source }}){% else %}no rate found{% endif %}"><span style="height:{% if w.rate %}{{ [4, (w.rate|float) / max_rate * 100]|max }}{% else %}0{% endif %}%"></span></div>{% endfor %}<div class="tot">${{ '%.0f'|format(max_rate) }} top</div>
+<div class="lab" style="font-size:.6875rem">tier</div>{% for wc in cols %}{% set w = wc.week %}<div class="tb {{ w.tier or '' }}{{ ' yr' if wc.yr }}" data-t="Wk {{ w.week_number }} · {{ wc.s }}–{{ wc.e }}&lt;br&gt;Draft tier: {{ w.tier }}{% if w.label %} · {{ w.label }}{% endif %}"></div>{% endfor %}<div></div>
+<div class="lab"></div>{% for wc in cols %}<div class="wk{{ ' yr' if wc.yr }}">{{ wc.week.week_number }}</div>{% endfor %}<div class="tot">held / listed</div>
+{% for r in rows %}{% if r.href %}<a class="lab ul" href="{{ r.href }}" target="_blank" rel="noopener">{{ r.unit.code }}</a>{% else %}<div class="lab">{{ r.unit.code }}</div>{% endif %}{% for c in r.cells %}{% if c is none %}<div class="c"></div>{% elif c.href %}<a href="{{ c.href }}" target="_blank" rel="noopener" class="c {{ c.css }}" data-id="{{ c.id }}" data-t="{{ c.tip }}"></a>{% else %}<div class="c {{ c.css }}" data-id="{{ c.id }}" data-t="{{ c.tip }}"></div>{% endif %}{% endfor %}<div class="tot">{{ r.held }} / {{ r.listed }}</div>
+{% endfor %}<div class="sep"></div>
+{% for b in bottom %}<div class="lab2">{{ b.label }}</div>{% for n in b.counts %}{% set wc = cols[loop.index0] %}<div class="ct {{ b.kind if n else 'z' }}{{ ' yr' if wc.yr }}" data-t="Wk {{ wc.week.week_number }} · {{ wc.s }}–{{ wc.e }}&lt;br&gt;{{ n }} {{ b.note }}">{{ n }}</div>{% endfor %}<div class="tot">{{ b.total }} in {{ ry.year }}</div>
+{% endfor %}</div></div>
+<p class="cap">Bottom rows: HOA weeks rented, unit-weeks for rent through Heritage, and HOA holds CGL hasn't confirmed yet, by week. Right column: HOA weeks held / listed per villa across the whole grid; bottom-row totals are for {{ ry.year }}. Click a unit number to open its listing, or any box with open nights to open that week. The heavy line marks {{ ry.year }} week 1{% if ry.week1_start %}, {{ md(ry.week1_start) }}{% endif %}.</p>
+</div>
+<div id="tip"></div>
+
+<div class="wrap">
+{% if tiers %}
+<section id="peak">
+<h2>Draft peak calendar, {{ ry.year }}</h2>
+<div class="scroll"><table>
+<thead><tr><th>Tier</th><th>{{ ry.year }} weeks</th><th class="n">Rate seen</th><th class="n">HOA held</th><th class="n">Listed</th><th>Proposed minimum</th></tr></thead>
+<tbody>{% for t in tiers %}<tr><td><span class="tb {{ t.tier }}" style="display:inline-block;width:.8rem;height:.8rem;vertical-align:-1px;margin-right:.4rem"></span>{{ t.name }}</td><td>Wk {{ t.weeks }}<br><span style="color:var(--muted)">{{ t.dates }}</span></td><td class="n">{% if t.lo %}${{ '%.0f'|format(t.lo) }}–{{ '%.0f'|format(t.hi) }}{% endif %}</td><td class="n">{{ t.held }}</td><td class="n">{{ t.listed }}</td><td>{{ t.minimum }}</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+{% endif %}
+<p class="foot">{% if cgl_as_of %}Status from CGL Reservations, {{ md(cgl_as_of) }}. {% endif %}{% if obs_as_of %}Listings from the {{ obs_source }}, {{ md(obs_as_of) }}.{% endif %}</p>
+</div>
+<script src="/static/grid.js" defer></script>
+{% endblock %}
