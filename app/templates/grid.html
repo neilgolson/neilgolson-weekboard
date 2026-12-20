@@ -2,7 +2,7 @@
 {% block body %}
 {% set f = figs %}
 <div class="wrap">
-<nav class="topnav"><a href="/r/{{ resort.slug }}" aria-current="page">Grid</a></nav>
+<nav class="topnav"><a href="/r/{{ resort.slug }}" aria-current="page">Grid</a>{% if user %}<span class="who">{{ user.email }}</span><form method="post" action="/logout"><button type="submit">Sign out</button></form>{% endif %}</nav>
 <header class="mast">
 <p class="k">{{ resort.name }} · Unit calendar{% if obs_as_of %} · calendars read {{ mdy(obs_as_of) }}{% endif %}{% if cgl_as_of %} · rental status from CGL, {{ cgl_as_of.strftime('%B') }} {{ cgl_as_of.day }}{% endif %}</p>
 {% if flagged and flagged[1] %}

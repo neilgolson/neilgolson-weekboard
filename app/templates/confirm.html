@@ -1,0 +1,10 @@
+{% extends "auth_base.html" %}
+{% block heading %}{% if live %}Sign in{% else %}That link doesn't work{% endif %}{% endblock %}
+{% block body %}
+{% if live %}
+<form method="post" action="/auth/{{ token }}" class="authform"><button type="submit">Sign in</button></form>
+{% else %}
+<p>Sign-in links work once and expire after 15 minutes.</p>
+<p><a href="/login">Get a new link</a></p>
+{% endif %}
+{% endblock %}

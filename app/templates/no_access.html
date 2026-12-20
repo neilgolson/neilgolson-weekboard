@@ -1,0 +1,6 @@
+{% extends "auth_base.html" %}
+{% block heading %}No resorts yet{% endblock %}
+{% block body %}
+<p>You're signed in as {{ user.email }}, but your account isn't set up for any resort yet.</p>
+<form method="post" action="/logout"><button type="submit">Sign out</button></form>
+{% endblock %}

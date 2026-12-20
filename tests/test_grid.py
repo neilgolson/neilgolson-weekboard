@@ -12,8 +12,8 @@ FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "artifact_grid.json")
 
 
 @pytest.fixture
-def client(seeded):
-    return TestClient(app)
+def client(admin_client):
+    return admin_client
 
 
 def page(client):
@@ -58,17 +58,3 @@ def test_cell_events(client):
 def test_noindex_and_robots(client):
     assert client.get("/r/spicebush").headers["x-robots-tag"].startswith("noindex")
     assert "Disallow: /" in client.get("/robots.txt").text
-
-
-def test_basic_gate(client, monkeypatch):
-    monkeypatch.setenv("SITE_USER", "neil")
-    monkeypatch.setenv("SITE_PASSWORD", "pw")
-    assert client.get("/r/spicebush").status_code == 401
-    assert client.get("/r/spicebush", auth=("neil", "pw")).status_code == 200
-    assert client.get("/healthz").status_code == 200
-
-
-def test_gate_fails_closed_without_password(client, monkeypatch):
-    monkeypatch.setenv("SITE_USER", "neil")
-    monkeypatch.delenv("SITE_PASSWORD", raising=False)
-    assert client.get("/r/spicebush", auth=("neil", "")).status_code == 401

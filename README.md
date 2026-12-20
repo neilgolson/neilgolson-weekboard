@@ -57,4 +57,29 @@ Railway service settings (set on the service, not in a config file):
 Variables:
 
 - `DATABASE_URL`: from the Railway Postgres service
-- `SITE_USER`, `SITE_PASSWORD`: a temporary shared login until magic links land in M2. With `SITE_USER` set and no password, the site refuses everyone. With neither set, it's open.
+- `ADMIN_EMAILS`: comma-separated addresses made admins on every deploy
+- `RESEND_API_KEY`: sends the sign-in emails
+- `MAIL_FROM`: the sender, such as `Weekboard <board@neilgolson.com>`. The domain must be verified in Resend.
+- `BASE_URL` (optional): the address used in sign-in links. Defaults to the address the request came in on.
+
+## Sign-in and access
+
+Magic links by email. Only addresses in the `app_user` table get a link, and everyone sees the same "check your email" page. Links expire in 15 minutes and work once. Opening a link shows a Sign in button rather than signing in straight away, so mail scanners that open links don't spend them. Sessions last 30 days in an httpOnly cookie. Login requests are rate-limited per IP and per address.
+
+Admins see every resort. Everyone else sees only resorts they have a membership in, with the role `manager` or `board`, checked on every request.
+
+Until the admin Users page exists, manage the allowlist from the command line (on Railway: `railway run` or the service shell):
+
+```bash
+python -m app.cli add-user someone@example.com --resort spicebush --role board
+```
+
+```bash
+python -m app.cli remove-user someone@example.com
+```
+
+```bash
+python -m app.cli list-users
+```
+
+Locally, set `EMAIL_MODE=log` to print sign-in links to the server log instead of sending email.

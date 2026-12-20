@@ -3,3 +3,4 @@
 set -e
 python -m alembic upgrade head
 python -m app.importers.seed seed/ --if-empty
+python -m app.cli ensure-admins

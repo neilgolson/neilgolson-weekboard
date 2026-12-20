@@ -1,0 +1,11 @@
+{% extends "auth_base.html" %}
+{% block heading %}Sign in{% endblock %}
+{% block body %}
+<p>Enter your email and we'll send you a sign-in link.</p>
+<form method="post" action="/login" class="authform">
+<input type="hidden" name="next" value="{{ next }}">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" required autofocus>
+<button type="submit">Send link</button>
+</form>
+{% endblock %}
